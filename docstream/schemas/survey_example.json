@@ -1,0 +1,12 @@
+{
+  "name": "customer_survey",
+  "description": "Customer feedback survey - name, contact, satisfaction, comments.",
+  "fields": [
+    {"name": "respondent_name", "type": "string", "required": true, "description": "Full name of the respondent."},
+    {"name": "email", "type": "email", "required": false, "description": "Email address if provided."},
+    {"name": "age", "type": "integer", "required": false, "description": "Age in years."},
+    {"name": "satisfaction", "type": "integer", "required": true, "description": "Overall satisfaction score from 1 to 5.", "choices": ["1", "2", "3", "4", "5"]},
+    {"name": "would_recommend", "type": "boolean", "required": false, "description": "Whether they would recommend the product/service."},
+    {"name": "comments", "type": "string", "required": false, "description": "Free-text comments or suggestions."}
+  ]
+}

@@ -1,0 +1,25 @@
+[project]
+name = "docstream"
+version = "0.1.0"
+description = "Schema-driven document intake pipeline: OCR + NLP + pluggable AI agent -> CSV"
+requires-python = ">=3.10"
+dependencies = [
+    "pillow>=10.0.0",
+    "pymupdf>=1.24.0",       # PyMuPDF: PDF -> images
+    "pytesseract>=0.3.10",   # Tesseract adapter (default OCR)
+    "easyocr>=1.7.0",        # Fallback OCR (no system binary needed)
+    "litellm>=1.40.0",       # Provider-agnostic LLM calls
+    "pydantic>=2.7.0",       # Schema validation
+    "pandas>=2.2.0",         # CSV emit
+    "python-dotenv>=1.0.0",  # .env loading
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+docstream = "docstream.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
